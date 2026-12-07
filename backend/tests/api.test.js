@@ -112,6 +112,11 @@ test("Bachao Bot detects emergencies, extracts requirements, and responds in Hin
   assert.equal(hiRes.language, "hi");
   assert.equal(hiRes.is_emergency, true);
   assert.match(hiRes.reply, /108/);
+  assert.ok(["rules", "gemini"].includes(hiRes.mode));
+
+  const hinglish = extractRequirements("dada ko saans lene me dikkat ho rahi hai");
+  assert.equal(hinglish.isEmergency, true);
+  assert.equal(hinglish.requiredBedType, "ICU");
 });
 
 test("Express API /api/health, /api/bachao/chat, and protected route auth guard work", async () => {

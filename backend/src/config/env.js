@@ -21,6 +21,8 @@ export const env = {
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "",
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
   staleThresholdMinutes: Number(process.env.STALE_THRESHOLD_MINUTES || 30),
+  geminiApiKey: (process.env.GEMINI_API_KEY || "").trim(),
+  geminiModel: (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim(),
 };
 
 export function isSupabaseConfigured() {

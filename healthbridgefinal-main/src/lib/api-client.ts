@@ -82,10 +82,19 @@ export const healthApi = {
     preferred_insurer?: string;
   }) =>
     apiRequest<{
+      mode?: "gemini" | "rules";
       language: string;
       is_emergency: boolean;
       reply: string;
-      hospitals: unknown[];
+      hospitals: Array<{
+        id: string;
+        hospital_name: string;
+        address?: string;
+        distance_km?: number | null;
+        match_reasons?: string[];
+        emergency_contact?: string;
+        maps?: { directionsUrl?: string; embedUrl?: string };
+      }>;
     }>("/bachao/chat", { method: "POST", body: JSON.stringify(body) }),
   createEmergencyRequest: (body: {
     required_speciality?: string;
