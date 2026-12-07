@@ -21,10 +21,19 @@ app.use(
   cors({
     origin(origin, callback) {
       const normalized = origin ? origin.replace(/\/+$/, "") : "";
-      if (!origin || env.corsOrigins.includes("*") || env.corsOrigins.includes(normalized)) {
+      const isVercelPreview =
+        /^https:\/\/healthbridge-zahp(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized);
+      if (
+        !origin ||
+        env.corsOrigins.includes("*") ||
+        env.corsOrigins.includes(normalized) ||
+        isVercelPreview
+      ) {
         return callback(null, true);
       }
-      return callback(new Error(`Not allowed by CORS: ${origin}`));
+      const err = new Error(`Not allowed by CORS: ${origin}`);
+      err.statusCode = 403;
+      return callback(err);
     },
     credentials: true,
   }),

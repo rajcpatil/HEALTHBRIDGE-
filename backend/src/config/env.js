@@ -10,13 +10,20 @@ try {
   /* keep rawUrl if invalid */
 }
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  "http://localhost:8080",
+  "https://healthbridge-zahp.vercel.app",
+];
+
+const configuredCorsOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((s) => s.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, ""))
+  .filter(Boolean);
+
 export const env = {
   port: Number(process.env.PORT || 4000),
   nodeEnv: process.env.NODE_ENV || "development",
-  corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:8080")
-    .split(",")
-    .map((s) => s.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, ""))
-    .filter(Boolean),
+  corsOrigins: Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...configuredCorsOrigins])),
   supabaseUrl: normalizedSupabaseUrl,
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "",
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
