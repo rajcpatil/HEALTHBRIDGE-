@@ -15,7 +15,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   corsOrigins: (process.env.CORS_ORIGIN || "http://localhost:8080")
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, ""))
     .filter(Boolean),
   supabaseUrl: normalizedSupabaseUrl,
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "",

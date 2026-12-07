@@ -20,10 +20,11 @@ app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.corsOrigins.includes(origin)) {
+      const normalized = origin ? origin.replace(/\/+$/, "") : "";
+      if (!origin || env.corsOrigins.includes("*") || env.corsOrigins.includes(normalized)) {
         return callback(null, true);
       }
-      return callback(new Error("Not allowed by CORS"));
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
     },
     credentials: true,
   }),
